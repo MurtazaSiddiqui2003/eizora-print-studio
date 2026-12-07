@@ -9,6 +9,8 @@
 .print-document{display:none}
 @media print{
   body{background:white!important;color:black!important}
+  .studio{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important}
+  .workspace{display:none!important}
   .topbar,.left-panel,.right-panel,.canvas-toolbar,.bottom-toolbar,.page-caption,.canvas-area{display:none!important}
   .print-document{display:block!important}
   .print-page{display:block!important;page-break-after:always;break-after:page;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
