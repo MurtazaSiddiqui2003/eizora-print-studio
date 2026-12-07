@@ -168,6 +168,22 @@ export default function Home() {
           <div className="right-footer"><span>BUILT FOR THE PRINTED PAGE</span><b>EIZORA / 01</b></div>
         </aside>}
       </div>
+      <div className="print-document" aria-hidden="true">
+        {pages.map((page, index) => {
+          const printSize = format === "A4" ? ["210mm", "297mm"] : format === "A5" ? ["148mm", "210mm"] : format === "US Letter" ? ["215.9mm", "279.4mm"] : ["210mm", "210mm"];
+          return <article className="print-page" key={page.id} style={{ width: printSize[0], height: printSize[1], background: page.background, color: "#252521" }}>
+            <div className="print-page-inner">
+              <div className="paper-topline"><span>{page.eyebrow}</span><span>EIZORA JOURNAL</span></div>
+              <div className="paper-content">
+                {page.image && <img className="feature-image" src={page.image} alt="" />}
+                <div className="accent-rule" style={{ background: page.accent }}/>
+                <h1>{page.title}</h1><p>{page.body}</p>
+                <div className="paper-bottom"><span>INDEPENDENTLY PUBLISHED</span><b>{String(index + 1).padStart(2, "0")}</b></div>
+              </div>
+            </div>
+          </article>;
+        })}
+      </div>
     </main>
   );
 }
